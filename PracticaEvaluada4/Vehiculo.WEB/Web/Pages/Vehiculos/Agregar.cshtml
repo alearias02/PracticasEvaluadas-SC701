@@ -1,0 +1,78 @@
+@page
+@model Web.Pages.Vehiculos.AgregarModel
+@{
+    ViewData["Title"] = "Agregar vehículo";
+}
+
+<h1>Agregar vehículo</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-2">
+                <label class="control-label">Marca</label>
+                <select id="marca" asp-for="marcaSeleccionada" asp-items="Model.marcas" class="form-select" required>
+                    <option value="">Seleccione una marca</option>
+                </select>
+            </div>
+            <div class="form-group mb-2">
+                <label class="control-label">Modelo</label>
+                <select id="modelo" asp-for="vehiculo.IdModelo" asp-items="Model.modelos" class="form-select" required>
+                    <option value="">Seleccione un modelo</option>
+                </select>
+                <span asp-validation-for="vehiculo.IdModelo" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="vehiculo.Placa" class="control-label">Placa</label>
+                <input asp-for="vehiculo.Placa" class="form-control" placeholder="ABC-123" />
+                <span asp-validation-for="vehiculo.Placa" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="vehiculo.Color" class="control-label">Color</label>
+                <input asp-for="vehiculo.Color" class="form-control" />
+                <span asp-validation-for="vehiculo.Color" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="vehiculo.Anio" class="control-label">Año</label>
+                <input asp-for="vehiculo.Anio" class="form-control" />
+                <span asp-validation-for="vehiculo.Anio" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="vehiculo.Precio" class="control-label">Precio</label>
+                <input asp-for="vehiculo.Precio" class="form-control" />
+                <span asp-validation-for="vehiculo.Precio" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="vehiculo.CorreoPropietario" class="control-label">Correo del propietario</label>
+                <input asp-for="vehiculo.CorreoPropietario" class="form-control" />
+                <span asp-validation-for="vehiculo.CorreoPropietario" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="vehiculo.TelefonoPropietario" class="control-label">Teléfono del propietario</label>
+                <input asp-for="vehiculo.TelefonoPropietario" class="form-control" />
+                <span asp-validation-for="vehiculo.TelefonoPropietario" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+                <a asp-page="./Index" class="btn btn-secondary">Volver</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.getElementById("marca").addEventListener("change", async function () {
+            const modelo = document.getElementById("modelo");
+            modelo.innerHTML = '<option value="">Seleccione un modelo</option>';
+            if (this.value === "") return;
+            const respuesta = await fetch("?handler=ObtenerModelos&marcaId=" + this.value);
+            const modelos = await respuesta.json();
+            modelos.forEach(m => modelo.add(new Option(m.nombre, m.id)));
+        });
+    </script>
+}

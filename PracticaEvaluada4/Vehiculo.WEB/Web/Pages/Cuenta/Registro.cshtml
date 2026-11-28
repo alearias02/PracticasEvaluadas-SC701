@@ -1,0 +1,44 @@
+@page
+@model Web.Pages.Cuenta.RegistroModel
+@{
+    ViewData["Title"] = "Registrarse";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h1 class="text-center">Registrarse</h1>
+        <hr />
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="usuario.NombreUsuario" class="control-label">Nombre de usuario</label>
+                <input asp-for="usuario.NombreUsuario" class="form-control" />
+                <span asp-validation-for="usuario.NombreUsuario" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="usuario.CorreoElectronico" class="control-label">Correo electrónico</label>
+                <input asp-for="usuario.CorreoElectronico" type="email" class="form-control" />
+                <span asp-validation-for="usuario.CorreoElectronico" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="usuario.Password" class="control-label">Contraseña</label>
+                <input asp-for="usuario.Password" type="password" class="form-control" />
+                <span asp-validation-for="usuario.Password" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="usuario.ConfirmarPassword" class="control-label">Confirmar contraseña</label>
+                <input asp-for="usuario.ConfirmarPassword" type="password" class="form-control" />
+                <span asp-validation-for="usuario.ConfirmarPassword" class="text-danger"></span>
+            </div>
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary">Registrarse</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

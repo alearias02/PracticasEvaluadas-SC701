@@ -1,0 +1,36 @@
+name: Deploy Seguridad Database to Azure SQL
+
+env:
+  DACPAC_PATH: 'Seguridad.API/BD/bin/Release/BD.dacpac'
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'Seguridad.API/BD/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy-database:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Database Project
+        run: msbuild "Seguridad.API/BD/BD.sqlproj" /p:Configuration=Release /p:OutputPath="./bin/Release/"
+        shell: cmd
+
+      - name: Deploy to Azure SQL Database
+        uses: azure/sql-action@v2
+        with:
+          connection-string: ${{ secrets.AZURE_SQL_CONNECTION_STRING }}
+          path: ${{ env.DACPAC_PATH }}
+          action: 'publish'
+          arguments: '/p:DropObjectsNotInSource=false /p:BlockOnPossibleDataLoss=true'

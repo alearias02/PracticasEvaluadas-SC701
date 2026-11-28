@@ -1,0 +1,43 @@
+@page
+@model Web.Pages.Cuenta.LoginModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h1 class="text-center">Iniciar sesión</h1>
+        <hr />
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="loginInfo.CorreoElectronico" class="control-label">Correo electrónico</label>
+                <input asp-for="loginInfo.CorreoElectronico" type="email" class="form-control" />
+                <span asp-validation-for="loginInfo.CorreoElectronico" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="loginInfo.Password" class="control-label">Contraseña</label>
+                <input asp-for="loginInfo.Password" type="password" class="form-control" />
+                <span asp-validation-for="loginInfo.Password" class="text-danger"></span>
+            </div>
+            @if (Model.token is not null && Model.token.ValidacionExitosa == false)
+            {
+                <div class="alert alert-warning" role="alert">
+                    Credenciales incorrectas
+                </div>
+            }
+            <div class="d-grid gap-2">
+                <button class="btn btn-primary" type="submit">Iniciar sesión</button>
+            </div>
+        </form>
+        <p class="text-center mt-3">
+            <a asp-page="./Registro">Registrarse</a>
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
