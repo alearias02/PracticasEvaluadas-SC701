@@ -1,0 +1,52 @@
+@page
+@model Web.Pages.Vehiculos.DetalleModel
+@{
+    ViewData["Title"] = "Detalle del vehículo";
+}
+
+<h1>Detalle del vehículo</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Placa</dt>
+    <dd class="col-sm-9">@Model.vehiculo.Placa</dd>
+    <dt class="col-sm-3">Marca</dt>
+    <dd class="col-sm-9">@Model.vehiculo.Marca</dd>
+    <dt class="col-sm-3">Modelo</dt>
+    <dd class="col-sm-9">@Model.vehiculo.Modelo</dd>
+    <dt class="col-sm-3">Color</dt>
+    <dd class="col-sm-9">@Model.vehiculo.Color</dd>
+    <dt class="col-sm-3">Año</dt>
+    <dd class="col-sm-9">@Model.vehiculo.Anio</dd>
+    <dt class="col-sm-3">Precio</dt>
+    <dd class="col-sm-9">₡@Model.vehiculo.Precio.ToString("N0")</dd>
+    <dt class="col-sm-3">Correo del propietario</dt>
+    <dd class="col-sm-9">@Model.vehiculo.CorreoPropietario</dd>
+    <dt class="col-sm-3">Teléfono del propietario</dt>
+    <dd class="col-sm-9">@Model.vehiculo.TelefonoPropietario</dd>
+    <dt class="col-sm-3">Revisión técnica</dt>
+    <dd class="col-sm-9">
+        @if (Model.vehiculo.RevisionValida)
+        {
+            <span class="badge bg-success">Al día</span>
+        }
+        else
+        {
+            <span class="badge bg-danger">No está al día</span>
+        }
+    </dd>
+    <dt class="col-sm-3">Registro nacional</dt>
+    <dd class="col-sm-9">
+        @if (Model.vehiculo.RegistroValido)
+        {
+            <span class="badge bg-success">Registrado a nombre del propietario</span>
+        }
+        else
+        {
+            <span class="badge bg-danger">No coincide con el registro</span>
+        }
+    </dd>
+</dl>
+<div>
+    <a asp-page="./Editar" asp-route-id="@Model.vehiculo.Id" class="btn btn-warning">Editar</a>
+    <a asp-page="./Index" class="btn btn-secondary">Volver</a>
+</div>

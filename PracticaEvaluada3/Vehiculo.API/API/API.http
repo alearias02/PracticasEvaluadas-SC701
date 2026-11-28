@@ -1,0 +1,11 @@
+@API_HostAddress = https://localhost:7251
+
+GET {{API_HostAddress}}/api/vehiculo
+Accept: application/json
+
+###
+
+GET {{API_HostAddress}}/api/marca
+Accept: application/json
+
+###
